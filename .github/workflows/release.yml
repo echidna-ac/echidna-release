@@ -1,0 +1,82 @@
+name: Echidna Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.0.0)
+        required: true
+        default: v1.0.0
+      owner:
+        description: GitHub owner/org hosting the Echidna repos
+        required: false
+        default: ""
+      ref:
+        description: Branch to checkout from each component repo
+        required: false
+        default: stable
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      REPO_OWNER: ${{ inputs.owner || github.repository_owner }}
+      REPO_REF: ${{ inputs.ref || 'stable' }}
+    steps:
+      - name: Checkout echidna-release
+        uses: actions/checkout@v4
+        with:
+          path: workspace
+
+      - name: Checkout clib-bedsim
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO_OWNER }}/clib-bedsim
+          ref: ${{ env.REPO_REF }}
+          token: ${{ secrets.ECHIDNA_PAT || github.token }}
+          path: workspace/clib-bedsim
+
+      - name: Checkout echidna-common
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO_OWNER }}/echidna-common
+          ref: ${{ env.REPO_REF }}
+          token: ${{ secrets.ECHIDNA_PAT || github.token }}
+          path: workspace/echidna-common
+
+      - name: Checkout echidna-dll
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO_OWNER }}/echidna-dll
+          ref: ${{ env.REPO_REF }}
+          token: ${{ secrets.ECHIDNA_PAT || github.token }}
+          path: workspace/echidna-dll
+
+      - name: Checkout echidna-launcher
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO_OWNER }}/echidna-launcher
+          ref: ${{ env.REPO_REF }}
+          token: ${{ secrets.ECHIDNA_PAT || github.token }}
+          path: workspace/echidna-launcher
+
+      - name: Configure & Build C/C++ (Release)
+        working-directory: workspace
+        run: |
+          cmake -S . -B build
+          cmake --build build --config Release
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: |
+            workspace/build/echidna-launcher/Release/EchidnaLauncher.exe
+            workspace/build/echidna-dll/Release/echidna.dll
