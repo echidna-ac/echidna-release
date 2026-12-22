@@ -34,13 +34,13 @@ jobs:
         with:
           path: workspace
 
-      - name: Checkout clib-bedsim
+      - name: Checkout lib-cbedsim
         uses: actions/checkout@v4
         with:
-          repository: ${{ env.REPO_OWNER }}/clib-bedsim
+          repository: ${{ env.REPO_OWNER }}/libcbedsim
           ref: ${{ env.REPO_REF }}
           token: ${{ secrets.ECHIDNA_PAT || github.token }}
-          path: workspace/clib-bedsim
+          path: workspace/libcbedsim
 
       - name: Checkout echidna-common
         uses: actions/checkout@v4
