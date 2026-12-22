@@ -40,7 +40,7 @@ jobs:
           repository: ${{ env.REPO_OWNER }}/libcbedsim
           ref: ${{ env.REPO_REF }}
           token: ${{ secrets.ECHIDNA_PAT || github.token }}
-          path: workspace/libcbedsim
+          path: workspace/clib-bedsim
 
       - name: Checkout echidna-common
         uses: actions/checkout@v4
