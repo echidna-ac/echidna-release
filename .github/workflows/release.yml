@@ -30,12 +30,12 @@ jobs:
       REPO_REF: ${{ inputs.ref || 'stable' }}
     steps:
       - name: Checkout echidna-release
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: workspace
 
       - name: Checkout lib-cbedsim
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: ${{ env.REPO_OWNER }}/libcbedsim
           ref: ${{ env.REPO_REF }}
@@ -43,7 +43,7 @@ jobs:
           path: workspace/clib-bedsim
 
       - name: Checkout echidna-common
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: ${{ env.REPO_OWNER }}/echidna-common
           ref: ${{ env.REPO_REF }}
@@ -51,7 +51,7 @@ jobs:
           path: workspace/echidna-common
 
       - name: Checkout echidna-dll
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: ${{ env.REPO_OWNER }}/echidna-dll
           ref: ${{ env.REPO_REF }}
@@ -59,7 +59,7 @@ jobs:
           path: workspace/echidna-dll
 
       - name: Checkout echidna-launcher
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: ${{ env.REPO_OWNER }}/echidna-launcher
           ref: ${{ env.REPO_REF }}
@@ -74,7 +74,7 @@ jobs:
           ctest --test-dir build -C Release --output-on-failure
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
